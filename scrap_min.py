@@ -2,7 +2,7 @@ import requests
 from bs4 import BeautifulSoup
 import sqlite3
 # Crear conexión y cursor a la base de datos SQLite
-conn = sqlite3.connect('datos_rancagua.db')
+conn = sqlite3.connect('datos_rancagua_2017.db')
 cursor = conn.cursor()
 
 # Crear tabla si no existe
@@ -30,12 +30,7 @@ CREATE TABLE IF NOT EXISTS clima (
 ''')
 conn.commit()
 
-meses_2024 = {
-    "01": 31,
-    "02": 29,
-    "03": 31,
-    "04": 30,
-    "05": 31,
+meses_2017 = {
     "06": 30,
     "07": 31,
     "08": 31,
@@ -45,12 +40,12 @@ meses_2024 = {
     "12": 31
 }
 
-año = "2024"
+año = "2017"
 estacion = "340045"
 
-cookies = {'PHPSESSID': 'tl85sk8njoceqe2l4ekrgcj3ui'}
+cookies = {'PHPSESSID': 'fg3hsaudceflqr6o3q372g9sa3'}
 
-for mes, dias in meses_2024.items():
+for mes, dias in meses_2017.items():
     for dia in range(1, dias + 1):
         fecha = f"{año}-{mes}-{dia:02d}"
         print(fecha)
