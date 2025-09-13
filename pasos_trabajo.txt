@@ -1,0 +1,4 @@
+1. Obtener todas las estaciones NGL, filtrar por Chile (puede existir error)
+2. Obtener información de toma de datos de las estaciones (años, cantidad de años, son consecutivos)
+3. Filtrar por estaciones de 15+ años y que sean consecutivos (25 estaciones, con 10+ años 81 estaciones)
+4. Rankear estaciones obtenidas según cantidad de datos presentes
