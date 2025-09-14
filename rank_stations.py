@@ -4,7 +4,7 @@ import os
 import requests
 import zipfile
 
-"""df = pd.read_csv("estaciones_chile_years.csv")
+df = pd.read_csv("estaciones_chile_years.csv")
 df_filtered = df[(df['number_of_years'] >= 15) & (df['consecutives'] == True)]
 df_sorted = df_filtered.sort_values(by='number_of_years', ascending=False)
 
@@ -22,8 +22,9 @@ for index, row in df_sorted.iterrows():
             with open(file_path, "wb") as f:
                 f.write(response.content)
         else:
-            print(f"Failed to download {url}")"""
-
+            print(f"Failed to download {url}")
+stations = []
+general_list_days_year = []
 data_folder = "data"
 for station_folder in os.listdir(data_folder):
     station_path = os.path.join(data_folder, station_folder)
@@ -35,11 +36,15 @@ for station_folder in os.listdir(data_folder):
                 with zipfile.ZipFile(zip_path, 'r') as zf:
                     num_files = len(zf.namelist())
                     list_days_year.append(num_files)
-        print(f"Station: {station_folder}, Number of data files: {list_days_year}")
-        # Eliminar el primer y último elemento
-        if len(list_days_year) > 2:
-            list_days_year = list_days_year[1:-1]
-        # Dividir cada elemento entre 365
-        list_days_year_div = [round(days / 365, 2) for days in list_days_year]
-        print(f"Station: {station_folder}, Number of data files (years): {list_days_year_div}")
-        print("-----")
+        stations.append(station_folder)
+        general_list_days_year.append(list_days_year)
+
+df = pd.DataFrame(stations, columns=['station'])
+df['days_per_year'] = general_list_days_year
+df.to_csv("rank_stations.csv", index=False)
+
+df1 = pd.read_csv("estaciones_chile_years.csv")
+df2 = pd.read_csv("rank_stations.csv")
+
+df_merged = pd.merge(df1, df2, on='station', how='inner')
+df_merged.to_csv("final_stations.csv", index=False)
