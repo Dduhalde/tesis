@@ -1,17 +1,14 @@
 import cdsapi
 
-client = cdsapi.Client()
-
-dataset = "reanalysis-era5-single-levels"
+dataset = "reanalysis-era5-land"
 request = {
-    "product_type": ["reanalysis"],
     "variable": [
-        "mean_sea_level_pressure",
+        "2m_temperature",
         "surface_pressure",
         "total_precipitation"
     ],
-    "year": ["2025"],
-    "month": ["07"],
+    "year": "2013",
+    "month": "01",
     "day": [
         "01", "02", "03",
         "04", "05", "06",
@@ -37,8 +34,11 @@ request = {
     ],
     "data_format": "grib",
     "download_format": "unarchived",
-    "area": [90, -180, -90, 180]
+    "area": [-36.5, -72.07, -36.6, -72.06]
 }
-target = 'download_2.grib'
+
+client = cdsapi.Client()
+
+target = "data_era5.grib"
 
 client.retrieve(dataset, request, target)
